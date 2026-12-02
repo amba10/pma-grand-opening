@@ -91,3 +91,26 @@ document.addEventListener("DOMContentLoaded", function () {
   );
 
 });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const kehadiran = document.getElementById("kehadiran");
+  const jumlahGroup = document.getElementById("jumlah-group");
+  const jumlah = document.getElementById("jumlah");
+
+  function updateGuestField() {
+    if (kehadiran.value === "Hadir") {
+      jumlahGroup.hidden = false;
+      jumlah.required = true;
+    } else {
+      jumlahGroup.hidden = true;
+      jumlah.required = false;
+      jumlah.value = "";
+    }
+  }
+
+  updateGuestField();
+
+  kehadiran.addEventListener("change", updateGuestField);
+});
+

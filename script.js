@@ -94,10 +94,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 document.addEventListener("DOMContentLoaded", function () {
+  // URL Google Apps Script
+  const scriptURL = "https://script.google.com/macros/s/AKfycbyWNEiGgVQ2CARhHBWtoKBbNIj3gXSzFxrtA44-j64r_M5mfJwElS-Lvg779EUGD4ftgw/exec";
+
+  // Elemen RSVP
+  const form = document.getElementById("rsvpForm");
   const kehadiran = document.getElementById("kehadiran");
   const jumlahGroup = document.getElementById("jumlah-group");
   const jumlah = document.getElementById("jumlah");
+  const submitBtn = document.getElementById("submit-btn");
+  const formContainer = document.getElementById("rsvp-form-container");
+  const successMessage = document.getElementById("rsvp-success");
 
+  // Tampilkan/sembunyikan jumlah tamu
   function updateGuestField() {
     if (kehadiran.value === "Hadir") {
       jumlahGroup.hidden = false;
@@ -110,7 +119,38 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   updateGuestField();
-
   kehadiran.addEventListener("change", updateGuestField);
-});
 
+  // Kirim data RSVP
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "MENGIRIM...";
+
+    const data = new URLSearchParams({
+      nama: document.getElementById("nama").value.trim(),
+      whatsapp: document.getElementById("whatsapp").value.trim(),
+      kehadiran: kehadiran.value,
+      jumlah: kehadiran.value === "Hadir" ? jumlah.value : "0"
+    });
+
+    try {
+      await fetch(scriptURL, {
+        method: "POST",
+        body: data,
+        mode: "no-cors"
+      });
+
+      formContainer.style.display = "none";
+      successMessage.style.display = "block";
+
+    } catch (error) {
+      alert("Konfirmasi gagal dikirim. Silakan periksa koneksi internet dan coba lagi.");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "KIRIM KONFIRMASI";
+    }
+  });
+});

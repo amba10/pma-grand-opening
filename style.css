@@ -1,0 +1,97 @@
+
+/* =================================
+   PAPUA MONTESSORI ACADEMY
+   GRAND OPENING 2026
+   ================================= */
+
+/* 1. COLOR PALETTE */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+:root {
+  --burgundy: #641E2D;
+  --dark-brown: #38231F;
+  --gold: #C5A15A;
+  --warm-ivory: #F2E9DA;
+  --white: #FFFFFF;
+  --text-dark: #38231F;
+}
+
+/* 2. RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 3. BODY */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--warm-ivory);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* 4. MAIN INVITATION */
+
+#invitation {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--white);
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 5. TYPOGRAPHY */
+
+h1,
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+h2 {
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+p {
+  font-size: 15px;
+  color: var(--text-dark);
+}
+
+/* 6. RESPONSIVE */
+
+@media (max-width: 480px) {
+
+  #invitation {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+}

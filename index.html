@@ -87,6 +87,86 @@
 
 </section>
 
+<!-- RSVP SECTION -->
+<section class="rsvp-section" id="rsvp">
+
+  <div class="rsvp-card" id="rsvp-form-container">
+
+    <form id="rsvpForm">
+
+      <!-- NAMA -->
+      <div class="form-group">
+        <label for="nama">Nama</label>
+        <input
+          type="text"
+          id="nama"
+          name="nama"
+          placeholder="Masukkan nama Anda"
+          required>
+      </div>
+
+      <!-- WHATSAPP -->
+      <div class="form-group">
+        <label for="whatsapp">Whatsapp</label>
+        <input
+          type="tel"
+          id="whatsapp"
+          name="whatsapp"
+          placeholder="Masukkan nomor Whatsapp Anda"
+          required>
+      </div>
+
+      <!-- KONFIRMASI KEHADIRAN -->
+      <div class="form-group">
+        <label for="kehadiran">Konfirmasi Kehadiran</label>
+        <select id="kehadiran" name="kehadiran" required>
+          <option value="" disabled selected>
+            Konfirmasi kehadiran
+          </option>
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+      </div>
+
+      <!-- JUMLAH TAMU -->
+      <div class="form-group" id="jumlah-group">
+        <label for="jumlah">Jumlah Tamu</label>
+        <select id="jumlah" name="jumlah">
+          <option value="" disabled selected>
+            Jumlah tamu
+          </option>
+          <option value="1">1 Orang</option>
+          <option value="2">2 Orang</option>
+          <option value="3">3 Orang</option>
+          <option value="4">4 Orang</option>
+          <option value="5">5 Orang</option>
+        </select>
+      </div>
+
+      <!-- BUTTON -->
+      <button type="submit" id="submit-btn">
+        KIRIM KONFIRMASI
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="rsvp-card success-card" id="rsvp-success"
+       style="display: none;">
+
+    <div class="success-message">
+      Terima Kasih!<br>
+      Konfirmasi kehadiran Anda
+      telah kami terima.
+    </div>
+
+  </div>
+
+</section>
+<!-- END RSVP SECTION -->
+
   </main>
 
   <script src="script.js"></script>

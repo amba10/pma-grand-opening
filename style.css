@@ -1,29 +1,21 @@
 
-/* =================================
-   PAPUA MONTESSORI ACADEMY
-   GRAND OPENING 2026
-   ================================= */
-
-/* 1. COLOR PALETTE */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* COLOR PALETTE */
 :root {
   --burgundy: #641E2D;
   --dark-brown: #38231F;
   --gold: #C5A15A;
-  --warm-ivory: #F2E9DA;
+  --ivory: #F2E9DA;
   --white: #FFFFFF;
-  --text-dark: #38231F;
 }
 
-/* 2. RESET */
-
+/* RESET */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
-/* 3. BODY */
 
 html {
   scroll-behavior: smooth;
@@ -31,67 +23,157 @@ html {
 
 body {
   font-family: 'Poppins', sans-serif;
-  background-color: var(--warm-ivory);
-  color: var(--text-dark);
+  background: var(--ivory);
+  color: var(--dark-brown);
   line-height: 1.6;
   overflow-x: hidden;
 }
 
-/* 4. MAIN INVITATION */
-
+/* MAIN CONTAINER */
 #invitation {
   width: 100%;
   max-width: 600px;
   min-height: 100vh;
   margin: 0 auto;
-  background-color: var(--white);
+  background: var(--white);
   text-align: center;
   overflow: hidden;
-  position: relative;
 }
 
-/* 5. TYPOGRAPHY */
+/* HERO SECTION */
+.hero {
+  background: var(--dark-brown);
+  color: var(--ivory);
+  padding: 90px 25px;
+}
 
-h1,
-h2 {
+.hero h1 {
   font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1.2;
 }
 
-h1 {
+.hero h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--ivory);
+  margin-top: 12px;
+}
+
+.hero p {
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+  color: var(--ivory);
+}
+
+/* EVENT DETAILS */
+.event-details {
+  padding: 55px 25px;
+}
+
+.event-details h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: var(--burgundy);
+  margin-bottom: 25px;
+}
+
+/* COUNTDOWN */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.countdown-item {
+  background: var(--dark-brown);
+  border: 1px solid var(--gold);
+  padding: 15px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.countdown-item span {
+  font-family: 'Cormorant Garamond', serif;
   font-size: 36px;
   font-weight: 600;
-  color: var(--burgundy);
-}
-
-h2 {
-  font-size: 28px;
-  font-weight: 500;
   color: var(--gold);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
-p {
-  font-size: 15px;
-  color: var(--text-dark);
+.countdown-item small {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--ivory);
+  margin-top: 8px;
 }
 
-/* 6. RESPONSIVE */
+/* EVENT DATE */
+#countdown-message {
+  color: var(--burgundy);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
 
+.event-details h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  color: var(--burgundy);
+  margin-top: 25px;
+}
+
+.event-details > p:last-child {
+  font-size: 14px;
+  color: var(--dark-brown);
+  margin-top: 5px;
+}
+
+/* MOBILE RESPONSIVE */
 @media (max-width: 480px) {
 
-  #invitation {
-    width: 100%;
+  .hero {
+    padding: 75px 20px;
   }
 
-  h1 {
-    font-size: 30px;
+  .hero h1 {
+    font-size: 34px;
   }
 
-  h2 {
-    font-size: 24px;
+  .hero h2 {
+    font-size: 28px;
   }
 
-  p {
-    font-size: 14px;
+  .event-details {
+    padding: 45px 18px;
   }
 
+  .event-details h2 {
+    font-size: 28px;
+  }
+
+  .countdown {
+    gap: 6px;
+  }
+
+  .countdown-item {
+    padding: 12px 3px;
+  }
+
+  .countdown-item span {
+    font-size: 28px;
+  }
+
+  .countdown-item small {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
 }

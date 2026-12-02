@@ -419,3 +419,9 @@ body {
   }
 }
 
+/* Hide RSVP fields when not needed */
+[hidden] {
+  display: none !important;
+}
+
+
